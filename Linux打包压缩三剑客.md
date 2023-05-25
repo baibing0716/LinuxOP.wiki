@@ -1,7 +1,7 @@
 打包：（1）备份 （2）节省空间
 # 1. tar
 ```
-（1）创建压缩包
+（1）创建压缩包-c
 tar -zcvf 压缩包存放路径/压缩包名称  被压缩的目录                       # 被压缩的类型 1个（多个）目录 1个（多个）文件 
 
 tar -zcvf /tmp/etc.tar.gz /etc/                                      # 打包压缩etc目录下的所有内容 到/tmp/目录下 压缩后的文件名为etc.tar.gz
@@ -14,14 +14,14 @@ j bzip2     通过bzip2工具压缩etc.tar.bz2
 v verbose   显示打包压缩过程
 f file      文件
 
-（2）查看压缩包
+（2）查看压缩包-t
 tar -ztvf /tmp/etc.tar.gz
 
 简写： tar -tf /tmp/etc.tar.gz
 
 t list     列表
 
-（3）解压压缩包
+（3）解压压缩包-x
 tar -zxvf /tmp/etc.tar.gz
 
 简写：tar -xf /tmp/etc.tar.gz
@@ -40,7 +40,7 @@ tar -zxvf /tmp/etc.tar.gz
 /etc/services
 /etc/sysconfig
 ```
-# 2. zip
+# 2. zip（压缩）unzip(解压)
 ```
 zip格式Linux和windows都可以识别的压缩格式
 (1) 压缩
