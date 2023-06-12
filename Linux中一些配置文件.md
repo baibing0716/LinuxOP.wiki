@@ -11,6 +11,8 @@
 
 /etc/hosts                                              解析主机名（域名和IP地址对应关系）     搭测试环境、一个IP可以对应对个域名
 
+/etc/hosts.allow 或/etc/hosts.deny                      允许、禁止使用xinetd服务器的机器
+
 /etc/fstab                                              Linux开机自动挂载列表（磁盘）
 
 /etc/rc.local                                           Linux开机自启动的配置文件（内容会在开机时自动运行）
@@ -30,6 +32,10 @@
 /etc/passwd                                             Linux密码配置文件
 
 /etc/xinetd.conf(旧/etc/inetd.conf)                     Internet的超级服务器（每一个文件就是一项服务） 相关的程序 usr/sbin/inetd
+
+/etc/pam.d/login                                        root可登录的tty tty[1-8]主控设备 ttyp[n]远程登陆设备
+
+/etc/mtab                                               系统在启动时创建的信息文件，内容为已经mount的文件系统，此文件内容是动态更新的，可参考/proc/mounts
 ```
 ## 1.2 var目录下文件
 ```
