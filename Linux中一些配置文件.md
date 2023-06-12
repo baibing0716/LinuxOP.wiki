@@ -28,6 +28,8 @@
 /etc/group                                              Linux组文件配置
 
 /etc/passwd                                             Linux密码配置文件
+
+/etc/xinetd.conf(旧/etc/inetd.conf)                     Internet的超级服务器（每一个文件就是一项服务） 相关的程序 usr/sbin/inetd
 ```
 ## 1.2 var目录下文件
 ```
