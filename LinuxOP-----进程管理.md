@@ -6,6 +6,8 @@
 
 > （4）进程的调度：设置进程优先级、调度
 
+https://www.cnblogs.com/peida/archive/2013/01/08/2850483.html
+
 # 一、进程查看 ps 和 top 和 pstree
 ## 1.1 ps 进程状态查看器 
 ```
