@@ -192,9 +192,57 @@ renice -数字  PID                 # 这样设置的优先级会降低  如果�
 （3） 只有root用户才能提高进程的优先权。
 ```
 ## 4.2 设置进程的调度
+### 4.2.1 进程调度命令 
 ```
 （1） at命令 仅仅针对调度一次的任务
 
-
 （2）crontab 针对的是调度定时任务
 ```
+### 4.2.2 进程调度一次命令
+### 4.2.3 进程被循环调度的服务
+```
+crond属于系统服务，开机默认自启，crond命令处理周期任务
+
+（1） /etc/crontab 文件 设定了运行时间周期粒度 
+
+SHELL=/bin/sh                                                                        # crond服务用bashshell
+PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin                    # 系统执行命令的路径
+
+# m h dom mon dow user  command
+17 *    * * *   root    cd / && run-parts --report /etc/cron.hourly
+25 6    * * *   root    test -x /usr/sbin/anacron || ( cd / && run-parts --report /etc/cron.daily )
+47 6    * * 7   root    test -x /usr/sbin/anacron || ( cd / && run-parts --report /etc/cron.weekly )
+52 6    1 * *   root    test -x /usr/sbin/anacron || ( cd / && run-parts --report /etc/cron.monthly )
+
+（2） crond服务的黑白名单
+/etc/cron.deny             此文件中user不允许使用crontab命令
+/etc/cron.allow            此文件中user允许使用crontab命令
+/var/spool/cron/           此目录下包含所有用户的执行计划 每个用户执行计划文件夹都以各自的用户名命名
+
+(3) 在命令格式中，特殊字符的意义
+所有可能的取值                  *
+指定取值列表                    ,              1,2,5,7    {1,2,5,7}
+指定取值范围                    -              1-7        {1,2,3,4,5,6,7} 
+指定时间间隔频率                /              0-23/2      每两个星期执行一次
+
+(4) crond服务-------其它服务也是一样
+-----------------------------------------------------------
+安装服务： yum install crontabs
+----------------------------------------------------------- 
+服务操作：（start stop restart reload）
+         /sbin/service crond start
+         /sbin/service crond stop 
+         /sbin/service crond restart 
+         /sbin/service crond reload
+-----------------------------------------------------------
+监测服务状态：service crond status         
+----------------------------------------------------------- 
+手动启动服务：service crond start
+-----------------------------------------------------------
+设置开机自启: (defaults、defaults-disabled、remove)
+             update-rc.d crond defaults                      # 开机自启
+             update-rc.d crond defaults-disabled             # 取消开机自启
+             update-rc.d crond remove                        # 从开机自启的列表中移除
+----------------------------------------------------------- 
+```
+![crontab命令格式](https://images0.cnblogs.com/blog/34483/201301/08090352-4e0aa3fe4f404b3491df384758229be1.png)
