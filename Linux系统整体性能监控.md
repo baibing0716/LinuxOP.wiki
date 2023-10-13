@@ -215,6 +215,6 @@ kB_wrtn：设备写入的总数据量；
 
     iostat -t
 ```
-# 4. 查看系统整体network的状态 netstat
-```
-```
+# 4. [查看系统整体network的状态 netstat](https://github.com/baibing0716/LinuxOP/wiki/Linux%E7%AB%AF%E5%8F%A3%E6%9F%A5%E7%9C%8B)
+
+
