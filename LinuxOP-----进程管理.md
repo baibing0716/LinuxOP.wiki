@@ -240,9 +240,71 @@ PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin               
 手动启动服务：service crond start
 -----------------------------------------------------------
 设置开机自启: (defaults、defaults-disabled、remove)
-             update-rc.d crond defaults                      # 开机自启
-             update-rc.d crond defaults-disabled             # 取消开机自启
-             update-rc.d crond remove                        # 从开机自启的列表中移除
+             update-rc.d crond defaults                      # 开机自启                   systemctl enable crond
+             update-rc.d crond defaults-disabled             # 取消开机自启               systemctl disable crond
+             update-rc.d crond remove                        # 从开机自启的列表中移除     
 ----------------------------------------------------------- 
+(5) 命令格式：
+             crontab  [-u user] file 
+             crontab  [-u user] [-e | -l | -r]               # 周期性日志分析、数据备份等
+   命令参数：
+             -u user 用来设定某个用户的crontab服务                                       
+             file  file是命令文件的名字,表示将file做为crontab的任务列表文件并载入crontab。
+                   如果在命令行中没有指定这个文件，crontab命令将接受标准输入（键盘）上键入的命令，并将它们载入crontab。
+             -e    编辑某个用户的crontab文件，若不指定用户，默认编辑当前用户的crontab文件
+             -l    显示某个用户的crontab文件内容，若不指定用户，默认显示当前用户的crontab文件
+             -r    在/var/spool/cron目录中删除某个用户的crontab文件，如果不指定用户，默认删除当前用户的crontab文件
+             -i    在删除用户的crontab文件时给予提示
+
+(6) 对crontab文件的 创建、显示、修改、删除、恢复
+    
+    （I）创建crontab文件  vim baibingcron.sh            # 写入文件内容： 0,15,30,45 18-06 * * * /bin/echo 'date' > /dev/console
+                         crontab  baibingcron.sh       #  执行文件内容  在var/spool/用户名 查看当前的任务
+
+    (II) 显示crontab文件内容 crontab -l
+ 
+                            crontab -l > $HOME/mycron  # 误删可查看重新恢复
+
+    (III) 编辑crontab文件   crontab -e
+
+    (IV)  删除crontab文件   crontab -r
+
+    (V)   恢复crontab文件   crontab $HOME/mycron
+
+(7)  常用crontab实例
+
+    （a）3,15 8-11 */2 * * command                      # 每隔两天的上午8点到11点的第3和第15分钟执行
+
+     (b) 45 4 1,10,22 * * /etc/init.d/smb restart       # 每月1、10、22日的4 : 45重启smb
+
+     (c) 10 1 * * 6,0 /etc/init.d/smb restart           # 每周六、周日的1 : 10重启smb
+
+     (d) 0 11 4 * mon-wed /etc/init.d/smb restart       # 每月的4号与每周一到周三的11点重启smb
+
+     (e) 0 4 1 jan * /etc/init.d/smb restart            # 一月一号的4点重启smb 
+
+     (f) 01   *   *   *   *     root run-parts /etc/cron.hourly  # 每小时执行/etc/cron.hourly目录内的脚本
+
+解释： run-parts这个参数了，如果去掉这个参数的话，后面就可以写要运行的某个脚本名，而不是目录名了
+
+(8) crontab的使用注意事项
+
+     （a）环境变量 （尤其注意 需要source）
+     （b）脚本中涉及文件路径时写全局路径
+      (c) 日志的清理 
+     （d）系统级定时任务【crontab -u root -e 或者 vim /etc/crontab文件】、用户级定时任务
+      (e) 新创建的crontab任务不会马上执行，至少要超过2min才会执行，若要立即执行重启crond服务
+----------------------------------------------------------------
+    (a)(b)实例：
+    cat start_cbp.sh
+    #!/bin/sh
+    source /etc/profile
+    export RUN_CONF=/home/d139/conf/platform/cbp/cbp_jboss.conf
+    /usr/local/jboss-4.0.5/bin/run.sh -c mev &
+----------------------------------------------------------------
+    (c)实例：
+    0 */3 * * * /usr/local/apache2/apachectl restart >/dev/null 2>&1
+    解释：表示先将标准输出重定向到/dev/null，然后将标准错误重定向到标准输出，由于标准输出已经重定向到了/dev/null，因此标准错误也会重定向到/dev/null，
+----------------------------------------------------------------
 ```
 ![crontab命令格式](https://images0.cnblogs.com/blog/34483/201301/08090352-4e0aa3fe4f404b3491df384758229be1.png)
