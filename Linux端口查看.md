@@ -109,6 +109,7 @@ CLOSED：         没有任何连接状态
     netstat -aplt                # 显示当前连接为TCP协议的链接、状态为Listen，只显示程序名
     netstat -st                  # 显示TCP协议的链接详情
     netstat -at                  # 显示所有TCP协议所占用的Port
+    netstat -an                  # 查看哪些IP连接本机
 
 -a 所有网络类型
 -t TCP网络类型
@@ -137,10 +138,14 @@ netstat -nat |awk '{print $6}'|sort|uniq -c                                     
 ************************
 （a）查看某个服务所占用的端口        netstat -ap | grep ssh
 
-（b）查看某个端口对应的服务          netstat -apnt | grep 22
+（b）查看某个端口对应的服务          netstat -apnt | grep 22                       # netstat -apnt | grep -i "22" |wc -l
 
  (c) 查看某个IP:Port对应Server该服务连接最多IP地址---------防止黑客攻击某个服务
 
 netstat -nat | grep "192.168.120.20:16067" |awk '{print $5}'|awk -F: '{print $4}'|sort|uniq -c|sort -nr|head -20
+
+（d) 统计httpd协议连接数            ps -ef|grep httpd |wc -l
+
+ (e) 查看Apache服务当前并发数       netstat -anp | grep ESTABLISHED | wc -l                                 
 ************************
 ```
