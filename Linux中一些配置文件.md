@@ -26,7 +26,8 @@
 /etc/profile                                            存放、配置系统的环境变量; 存放cmd的别名
 
 /etc/vim/文件                                           对vim编辑器配置                       （1）增加某一类的文件模板 增加.c文件模板 vim c.c 
-                                                                                             （2）vim vimrc对vim编辑器进行自己的配置
+                                                                                             （2）vim vimrc对vim编辑器进行自己的配置 
+                                                                                              autocmd BufNewFile *.cpp 0r /usr/share/vim/vimfiles/cpp.cpp
 /etc/group                                              Linux组文件配置
 
 /etc/passwd                                             Linux密码配置文件
